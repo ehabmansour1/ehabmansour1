@@ -1,12 +1,12 @@
-<a href="https://raw.githubusercontent.com/ehabmansour1/ehabmansour1/main/assets/play/hero.svg" title="Click to press the keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.svg"><img src="assets/hero.svg" alt="Hi, I’m Ehab Mansour. I build web products, and the AI agents inside them." width="100%"></picture></a>
+<a name="hero"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.svg"><img src="assets/hero.svg" alt="Hi, I’m Ehab Mansour. I build web products, and the AI agents inside them." width="100%"></picture></a>
 
 I'm a full-stack developer at Ailigent, working from the database to the agent: ERP and learning platforms with chat and voice agents, MCP servers and LLM tooling. Before that I shipped more than 35 projects for freelance clients, and before that I studied veterinary medicine.
 
 I care about the parts users never see: permissions, audit logs, fast answers, and interfaces that work as well in Arabic as in English.
 
-<a href="https://github.com/ehabmansour1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/year.svg"><img src="assets/year.svg" alt="6,172 contributions in the last year, one key per day" width="100%"></picture></a>
+<a href="https://github.com/ehabmansour1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/year.svg"><img src="assets/year.svg" alt="6,173 contributions in the last year, one key per day" width="100%"></picture></a>
 
-## 6,172 contributions in the last year
+## 6,173 contributions in the last year
 
 Every key is a day, and a taller key is a busier one. The tallest is December 23, with 455. The longest streak is 132 days, and the current one is 11 days.
 
@@ -27,7 +27,7 @@ Every key is a day, and a taller key is a busier one. The tallest is December 23
 
 White keys are front end, blue is back end, lime is AI and agents, and black is how it ships.
 
-<a href="https://raw.githubusercontent.com/ehabmansour1/ehabmansour1/main/assets/play/stack.svg" title="Click to press the keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/stack.svg"><img src="assets/stack.svg" alt="Front end: TypeScript, React, Next.js, Tailwind, Redux. Back end: Node.js, NestJS, Python, PHP, PostgreSQL. AI and agents: Claude, MCP, Gemini, OpenAI, LiveKit. Shipping: Vercel, Docker, Actions" width="100%"></picture></a>
+<a name="stack"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/stack.svg"><img src="assets/stack.svg" alt="Front end: TypeScript, React, Next.js, Tailwind, Redux. Back end: Node.js, NestJS, Python, PHP, PostgreSQL. AI and agents: Claude, MCP, Gemini, OpenAI, LiveKit. Shipping: Vercel, Docker, Actions" width="100%"></picture></a>
 
 ## Available for work
 
