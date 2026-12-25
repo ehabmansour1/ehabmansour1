@@ -10,7 +10,7 @@ const TIMES = THERE.map((_, i) => {
   return +(i <= 4 ? e / 2 : 0.5 + e / 2).toFixed(4);
 }).join(';');
 
-export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 18, loop, pad = [12, 10, 12, 30], h = 0.46, label, still = false }) {
+export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 18, loop, pad = [12, 10, 12, 30], h = 0.46, label, still = false, play = false }) {
   const X0 = Math.min(...keys.map((k) => k.x)), X1 = Math.max(...keys.map((k) => k.x + k.w));
   const Y0 = Math.min(...keys.map((k) => k.y)), Y1 = Math.max(...keys.map((k) => k.y + 1));
   const m = base ? 0.2 : 0, zc = base ? -0.42 : 0;
@@ -25,8 +25,9 @@ export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 
   const height = Math.ceil((hi[1] - lo[1]) * scale + pad[0] + pad[2]);
   const views = cam(scale, pad[3] - lo[0] * scale, pad[0] - lo[1] * scale);
 
+  let frozen = still;
   const path = (attrs, make) => {
-    if (still) return `<path ${attrs} d="${make(views[2])}"/>`;
+    if (frozen) return `<path ${attrs} d="${make(views[2])}"/>`;
     const f = views.map(make);
     return `<path ${attrs} d="${f[0]}"><animate attributeName="d" dur="${sway}s" repeatCount="indefinite" keyTimes="${TIMES}" values="${THERE.map((i) => f[i]).join(';')}"/></path>`;
   };
@@ -40,6 +41,8 @@ export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 
   const fill = (n) => (used.add(n), `fill="url(#${n})"`);
 
   let out = '', css = '';
+  const px = (n) => Math.round(n * scale * PX);
+  const draw = () => {
   const S = [X0 - m + 0.12, Y0 - m - 0.2, X1 + m + 0.12, Y1 + m - 0.3];
   out += `<g filter="url(#soft)">${path(`fill="#0a0f3c" fill-opacity="${base ? 0.34 : 0.4}"`, (P) => poly(P, ring(...S, base ? 0.4 : 0.16, zc - (base ? 0.12 : 0.02), 5)))}</g>`;
   if (base) {
@@ -64,10 +67,13 @@ export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 
     if (k.lit) cap += path(`class="l l${i}" fill="${CAP[k.lit.cap].bot}"`, (P) => poly(P, mesh.top));
     const T = mesh.T, centre = [(T.x0 + T.x1) / 2, (T.y0 + T.y1) / 2];
     for (const a of k.art({ c, T, z: mesh.z, centre, mesh })) cap += path(a.attrs, (P) => a.draw(P));
-    out += `<g class="k k${i}">${cap}</g>`;
-    if (still) return;
+    // the hit area stays put while the key moves, so the pointer never slips off it
+    if (play) cap = `${path('fill="none" pointer-events="all"', (P) => polys(P, [...mesh.sides.filter((q) => views.some((V) => facing(V, q.pts))).map((q) => q.pts), mesh.top]))}<g class="k">${cap}</g>`;
+    out += play ? `<g class="h">${cap}</g>` : `<g class="k k${i}">${cap}</g>`;
 
-    const px = (n) => Math.round(n * scale * PX), stops = [['0%', 0]];
+    if (still || play) return;
+
+    const stops = [['0%', 0]];
     for (const p of k.press ?? []) {
       const deep = px(0.2 * (p.force ?? 1)), up = -px(0.03);
       stops.push([pc(p.at - 0.09), 0], [pc(p.at), deep], [pc(p.at + 0.07), deep], [pc(p.at + 0.24), up], [pc(p.at + 0.36), 0]);
@@ -76,6 +82,16 @@ export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 
     if (k.lit) css += `.l${i}{animation-name:l${i}}@keyframes l${i}{0%,${pc(k.lit.on - 0.06)}{opacity:0}${pc(k.lit.on)},${pc(k.lit.off)}{opacity:1}${pc(k.lit.off + 0.6)},100%{opacity:0}}`;
   });
 
+  };
+  draw();
+  if (play) {
+    // a second copy without the camera drift, shown to people who turn motion off
+    const moving = out;
+    out = ''; frozen = true;
+    draw();
+    out = `<g class="drift">${moving}</g><g class="rest">${out}</g>`;
+  }
+
   let defs = `<filter id="soft" x="-15%" y="-15%" width="130%" height="140%"><feGaussianBlur stdDeviation="${base ? 130 : 45}"/></filter>`;
   for (const n of used) {
     const c = CAP[n];
@@ -83,7 +99,12 @@ export function board({ keys, base = null, width, yaw, pitch, dist = 24, sway = 
     defs += `<linearGradient id="${n}d" x2=".25" y2="1"><stop stop-color="${c.bot}"/><stop offset="1" stop-color="${c.top}"/></linearGradient>`;
   }
   css = still ? '.l{opacity:0}' : `.k,.l{animation:${loop}s linear infinite}.l{opacity:0}${css}@media(prefers-reduced-motion:reduce){.k,.l{animation:none}}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width * PX} ${height * PX}" width="${width}" height="${height}" role="img" aria-label="${label}"><style>${css}</style><defs>${defs}</defs>${out}</svg>\n`;
+  let size = `viewBox="0 0 ${width * PX} ${height * PX}" width="${width}" height="${height}"`;
+  if (play) {
+    size = `viewBox="${-width} ${-width} ${width * (PX + 2)} ${height * PX + width * 2}"`; // no width or height: it fills the window
+    css = `svg{background:#fff}.h{cursor:pointer}.k{transition:transform .35s cubic-bezier(.2,1.6,.4,1)}.l{opacity:0;transition:opacity .9s ease-out .15s}.h:hover .k{transform:translateY(${-px(0.07)}px);filter:brightness(1.07);transition-duration:.12s}.h:hover .l{opacity:1;transition:opacity .08s}.h:active .k{transform:translateY(${px(0.2)}px);transition-duration:.05s}.rest{display:none}@media(prefers-color-scheme:dark){svg{background:#0d1117}}@media(prefers-reduced-motion:reduce){.drift{display:none}.rest{display:inline}.k,.l{transition:none}}`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size} role="img" aria-label="${label}"><style>${css}</style><defs>${defs}</defs>${out}</svg>\n`;
 }
 
 // ---- things to print on a key --------------------------------------------

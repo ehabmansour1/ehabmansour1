@@ -1,9 +1,9 @@
 // Live data from the GitHub API. Only public repositories are read.
 const QUERY = `query($login:String!){user(login:$login){
   contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}
-  repositories(first:100,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{
-    name url description homepageUrl pushedAt isArchived stargazerCount
-    releases(first:50,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName isDraft isPrerelease releaseAssets(first:30){nodes{downloadCount}}}}}}}}`;
+  pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{
+    name url description pushedAt isPrivate stargazerCount
+    releases(first:50,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName isDraft isPrerelease releaseAssets(first:30){nodes{downloadCount}}}}}}}}}`;
 
 // GitHub sometimes accepts a connection and never answers, so each try has a time limit.
 async function ask(payload, token, tries = 4) {
@@ -35,10 +35,10 @@ export async function load(login, token) {
   let current = 0;
   for (let i = days.length - 1 - (days.at(-1).count ? 0 : 1); i >= 0 && days[i].count; i--) current++;
   const best = days.reduce((a, b) => (b.count > a.count ? b : a));
-  const repos = u.repositories.nodes.filter((r) => !r.isArchived).map((r) => {
+  const repos = u.pinnedItems.nodes.filter((r) => !r.isPrivate).map((r) => {
     const rel = r.releases.nodes.filter((x) => !x.isDraft);
     return {
-      name: r.name, url: r.url, home: r.homepageUrl, about: r.description, pushed: r.pushedAt, stars: r.stargazerCount,
+      name: r.name, url: r.url, about: r.description, pushed: r.pushedAt, stars: r.stargazerCount,
       version: (rel.find((x) => !x.isPrerelease) ?? rel[0])?.tagName.match(/\d+(\.\d+)+/)?.[0] ?? null,
       downloads: rel.flatMap((x) => x.releaseAssets.nodes).reduce((n, a) => n + a.downloadCount, 0),
     };

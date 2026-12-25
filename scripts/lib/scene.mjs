@@ -42,12 +42,12 @@ export const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b
 
 // The keycap colours of ehabmansour.com: top light, top base, lip, and a deeper lip for the shaded side.
 export const CAP = {
-  chalk: { top: '#ffffff', bot: '#ecece8', lip: '#d2d2cc', deep: '#a9a9a2', ink: '#141414', sub: '#2447ff' },
-  ink: { top: '#38383d', bot: '#1a1a1d', lip: '#0e0e10', deep: '#000000', ink: '#ffffff', sub: '#c0ec5e' },
-  blue: { top: '#4660ff', bot: '#2442f6', lip: '#1530c8', deep: '#0b1c86', ink: '#ffffff', sub: '#c0ec5e' },
-  lime: { top: '#c0ec5e', bot: '#aadf37', lip: '#82b11c', deep: '#5c8110', ink: '#141414', sub: '#141414' },
-  pink: { top: '#f6559f', bot: '#ef2583', lip: '#b3135f', deep: '#7d0a40', ink: '#ffffff', sub: '#ffffff' },
-  green: { top: '#2fbf65', bot: '#1aa451', lip: '#11823c', deep: '#0a5727', ink: '#ffffff', sub: '#ffffff' },
+  chalk: { top: '#ffffff', bot: '#ecece8', lip: '#d2d2cc', deep: '#a9a9a2', ink: '#141414' },
+  ink: { top: '#38383d', bot: '#1a1a1d', lip: '#0e0e10', deep: '#000000', ink: '#ffffff' },
+  blue: { top: '#4660ff', bot: '#2442f6', lip: '#1530c8', deep: '#0b1c86', ink: '#ffffff' },
+  lime: { top: '#c0ec5e', bot: '#aadf37', lip: '#82b11c', deep: '#5c8110', ink: '#141414' },
+  pink: { top: '#f6559f', bot: '#ef2583', lip: '#b3135f', deep: '#7d0a40', ink: '#ffffff' },
+  green: { top: '#2fbf65', bot: '#1aa451', lip: '#11823c', deep: '#0a5727', ink: '#ffffff' },
 };
 
 const LIGHT = norm([-0.55, -0.62, 0.56]);

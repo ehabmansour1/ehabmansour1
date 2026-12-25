@@ -1,15 +1,11 @@
 // The name, typed on a 3D keyboard while the camera drifts around it.
 import { board, onTop, print } from '../lib/board.mjs';
 import { CAP } from '../lib/scene.mjs';
-import { text, arabic } from '../lib/type.mjs';
+import { text } from '../lib/type.mjs';
 
 const letter = (t) => ({
   t, w: 1, cap: 'chalk', letter: true,
-  art: ({ c, T, z }) => [
-    print(c.ink, onTop(T.x0 + 0.09, T.y1 - 0.09 - 0.52 * 0.7, z), (f) => text(t, 0.52, f)),
-    // the letter an Arabic keyboard has on the same key
-    print(c.sub, onTop(T.x1 - 0.09, T.y0 + 0.08, z), (f) => arabic(t, 0.28, 0.2, f)),
-  ],
+  art: ({ c, z, centre: [x, y] }) => [print(c.ink, onTop(x, y, z), (f) => text(t, 0.66, f, { align: 'center', middle: true }))],
 });
 const word = (t, w, cap, size, id) => ({
   w, cap, id,

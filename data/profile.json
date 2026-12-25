@@ -1,7 +1,5 @@
 {
   "login": "ehabmansour1",
-  "hide": ["ehabmansour1", "scoop-bucket"],
-  "maxProjects": 8,
   "projects": {
     "TermPocket": { "glyph": "terminal", "cap": "ink", "text": "A code editor whose terminals never die. Pick up the same session from your phone." },
     "freedraw": { "glyph": "scribble", "cap": "pink", "text": "رسم حُر, an Arabic-first hand-drawn whiteboard. Works offline." },
