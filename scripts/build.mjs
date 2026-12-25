@@ -63,7 +63,7 @@ const values = {
   hero: unlinked('hero', 'Hi, I’m Ehab Mansour. I build web products, and the AI agents inside them.'),
   total: num(calendar.total),
   yearText: `Every key is a day, and a taller key is a busier one. The tallest is ${date(best.date, { month: 'long', day: 'numeric' })}, with ${num(best.count)}. ${streak}`,
-  year: `<a href="https://github.com/${me.login}">${picture('year', `${num(calendar.total)} contributions in the last year, one key per day`, 'width="100%"')}</a>`,
+  year: unlinked('year', `${num(calendar.total)} contributions in the last year, one key per day`),
   projects: `<table>\n${grid.join('\n')}\n</table>`,
   stack: unlinked('stack', [...STACK, SHIP].map((g) => `${g.group}: ${g.tools.map((t) => t[0]).join(', ')}`).join('. ')),
   links: `<p align="center">\n${me.links.map((l) => `<a href="${l.url}">${picture(`link-${l.id}`, l.name, 'width="15%"')}</a>`).join('\n')}\n</p>`,
