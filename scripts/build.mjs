@@ -22,8 +22,8 @@ const days = (n) => `${num(n)} ${n === 1 ? 'day' : 'days'}`;
 
 // ---- pictures: each one has a still copy for people who turn motion off
 const kept = new Set();
-const save = (name, draw, { play = false } = {}) => {
-  for (const [dir, opts] of [['', {}], ['still', { still: true }], ...(play ? [['play', { play: true }]] : [])]) {
+const save = (name, draw) => {
+  for (const [dir, opts] of [['', {}], ['still', { still: true }]]) {
     const file = path.join(ROOT, 'assets', dir, `${name}.svg`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, draw(opts));
@@ -32,21 +32,21 @@ const save = (name, draw, { play = false } = {}) => {
 };
 const picture = (name, alt, attrs) => `<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/${name}.svg"><img src="assets/${name}.svg" alt="${esc(alt)}" ${attrs}></picture>`;
 
-// GitHub shows README pictures as flat images, so the keys can only answer the mouse in the opened file.
-const playable = (name, alt) => `<a href="https://raw.githubusercontent.com/${me.login}/${me.login}/main/assets/play/${name}.svg" title="Click to press the keys">${picture(name, alt, 'width="100%"')}</a>`;
+// GitHub links a bare picture to its own file. An anchor with a name and no address stops that, so a click does nothing.
+const unlinked = (name, alt) => `<a name="${name}">${picture(name, alt, 'width="100%"')}</a>`;
 
 const projects = repos.map((r) => {
   const own = me.projects[r.name] ?? {};
   return { ...r, letters: r.name[0].toUpperCase(), cap: 'blue', text: (r.about ?? '').split(/(?<=\.)\s/)[0], ...own, file: `project-${r.name.toLowerCase().replace(/[^a-z0-9-]/g, '')}` };
 });
 
-save('hero', hero, { play: true });
+save('hero', hero);
 save('year', (o) => year(calendar, o));
-save('stack', stack, { play: true });
+save('stack', stack);
 const order = Object.keys(me.projects);
 for (const p of projects) save(p.file, (o) => single({ glyph: p.glyph, letters: p.letters, cap: p.cap, label: p.name, at: 0.6 + ((order.indexOf(p.name) + 8) % 8) * 0.7, loop: 7 }, o));
 me.links.forEach((l, i) => save(`link-${l.id}`, (o) => single({ ...l, label: l.name, width: 130, at: 0.6 + i * 0.3, loop: 6 }, o)));
-for (const dir of ['assets', 'assets/still', 'assets/play']) for (const f of fs.readdirSync(path.join(ROOT, dir))) {
+for (const dir of ['assets', 'assets/still']) for (const f of fs.readdirSync(path.join(ROOT, dir))) {
   const rel = path.join(dir, f);
   if (f.endsWith('.svg') && !kept.has(rel)) fs.unlinkSync(path.join(ROOT, rel)); // pictures of projects no longer listed
 }
@@ -60,12 +60,12 @@ const best = calendar.best;
 const streak = calendar.current > 1 && calendar.current === calendar.longest ? `The current streak of ${days(calendar.current)} is the longest.` : `The longest streak is ${days(calendar.longest)}${calendar.current > 1 ? `, and the current one is ${days(calendar.current)}` : ''}.`;
 
 const values = {
-  hero: playable('hero', 'Hi, I’m Ehab Mansour. I build web products, and the AI agents inside them.'),
+  hero: unlinked('hero', 'Hi, I’m Ehab Mansour. I build web products, and the AI agents inside them.'),
   total: num(calendar.total),
   yearText: `Every key is a day, and a taller key is a busier one. The tallest is ${date(best.date, { month: 'long', day: 'numeric' })}, with ${num(best.count)}. ${streak}`,
   year: `<a href="https://github.com/${me.login}">${picture('year', `${num(calendar.total)} contributions in the last year, one key per day`, 'width="100%"')}</a>`,
   projects: `<table>\n${grid.join('\n')}\n</table>`,
-  stack: playable('stack', [...STACK, SHIP].map((g) => `${g.group}: ${g.tools.map((t) => t[0]).join(', ')}`).join('. ')),
+  stack: unlinked('stack', [...STACK, SHIP].map((g) => `${g.group}: ${g.tools.map((t) => t[0]).join(', ')}`).join('. ')),
   links: `<p align="center">\n${me.links.map((l) => `<a href="${l.url}">${picture(`link-${l.id}`, l.name, 'width="15%"')}</a>`).join('\n')}\n</p>`,
 };
 const template = fs.readFileSync(path.join(ROOT, 'data/README.template.md'), 'utf8');
