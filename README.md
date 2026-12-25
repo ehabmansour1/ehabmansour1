@@ -4,9 +4,9 @@ I'm a full-stack developer at Ailigent, working from the database to the agent: 
 
 I care about the parts users never see: permissions, audit logs, fast answers, and interfaces that work as well in Arabic as in English.
 
-<a href="https://github.com/ehabmansour1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/year.svg"><img src="assets/year.svg" alt="6,173 contributions in the last year, one key per day" width="100%"></picture></a>
+<a name="year"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/year.svg"><img src="assets/year.svg" alt="6,174 contributions in the last year, one key per day" width="100%"></picture></a>
 
-## 6,173 contributions in the last year
+## 6,174 contributions in the last year
 
 Every key is a day, and a taller key is a busier one. The tallest is December 23, with 455. The longest streak is 132 days, and the current one is 11 days.
 
