@@ -1,0 +1,23 @@
+{
+  "login": "ehabmansour1",
+  "hide": ["ehabmansour1", "scoop-bucket"],
+  "maxProjects": 8,
+  "projects": {
+    "TermPocket": { "glyph": "terminal", "cap": "ink", "text": "A code editor whose terminals never die. Pick up the same session from your phone." },
+    "freedraw": { "glyph": "scribble", "cap": "pink", "text": "رسم حُر, an Arabic-first hand-drawn whiteboard. Works offline." },
+    "mobbin-mcp": { "glyph": "phone", "cap": "lime", "text": "An MCP server that searches real app screens and flows from your AI editor." },
+    "NetMeter": { "glyph": "updown", "cap": "blue", "text": "Live network speed in the Windows 11 taskbar, in about 50 KB." },
+    "DeployWatch": { "glyph": "check", "cap": "green", "text": "One live board for GitHub and Gitea deploys, with failure alerts." },
+    "ClaudeGo": { "letters": "go", "cap": "chalk", "text": "Runs Claude Code on an OpenCode Go subscription with one command." },
+    "HeadsetKeepAlive": { "glyph": "headset", "cap": "ink", "text": "Stops a wireless headset from switching itself off mid-call." },
+    "WEUsageMeter": { "glyph": "gauge", "cap": "pink", "text": "Your WE (Telecom Egypt) internet quota, right in the Chrome toolbar." }
+  },
+  "links": [
+    { "id": "site", "name": "Website", "letters": "em.", "cap": "lime", "url": "https://ehabmansour.com/" },
+    { "id": "whatsapp", "name": "WhatsApp", "brand": "whatsapp", "cap": "green", "url": "https://wa.me/201119216865" },
+    { "id": "linkedin", "name": "LinkedIn", "brand": "linkedin", "cap": "blue", "url": "https://www.linkedin.com/in/devehabmansour/" },
+    { "id": "email", "name": "Email", "brand": "gmail", "cap": "chalk", "url": "mailto:mansehab990@gmail.com" },
+    { "id": "youtube", "name": "YouTube", "brand": "youtube", "cap": "pink", "url": "https://www.youtube.com/@ehabmansour" },
+    { "id": "facebook", "name": "Facebook", "brand": "facebook", "cap": "ink", "url": "https://www.facebook.com/ehab.mansour.3975" }
+  ]
+}
