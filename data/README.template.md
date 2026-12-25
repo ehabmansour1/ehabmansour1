@@ -25,3 +25,5 @@ White keys are front end, blue is back end, lime is AI and agents, and black is 
 Based in Egypt, working in Arabic and English. WhatsApp is the fastest way to reach me.
 
 {{links}}
+
+<p align="center"><a name="visitors"><img src="https://visitor-badge.laobi.icu/badge?page_id=ehabmansour1.ehabmansour1" alt="Visitor count"></a></p>
