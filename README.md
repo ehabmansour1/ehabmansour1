@@ -4,17 +4,17 @@ I'm a full-stack developer at Ailigent, working from the database to the agent: 
 
 I care about the parts users never see: permissions, audit logs, fast answers, and interfaces that work as well in Arabic as in English.
 
-<a name="year"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/year.svg"><img src="assets/year.svg" alt="6,175 contributions in the last year, one key per day" width="100%"></picture></a>
+<a name="year"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/year.svg"><img src="assets/year.svg" alt="6,212 contributions in the last year, one key per day" width="100%"></picture></a>
 
-## 6,175 contributions in the last year
+## 6,212 contributions in the last year
 
-Every key is a day, and a taller key is a busier one. The tallest is December 23, with 455. The longest streak is 132 days, and the current one is 11 days.
+Every key is a day, and a taller key is a busier one. The tallest is December 23, with 455. The longest streak is 132 days, and the current one is 12 days.
 
 ## Free and open source
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><a href="https://github.com/ehabmansour1/TermPocket"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/project-termpocket.svg"><img src="assets/project-termpocket.svg" alt="TermPocket" width="130"></picture></a><br><b><a href="https://github.com/ehabmansour1/TermPocket">TermPocket</a></b><br>A code editor whose terminals never die. Pick up the same session from your phone.<br><sub>v2.0.0, 66 downloads, updated Dec 25</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://github.com/ehabmansour1/TermPocket"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/project-termpocket.svg"><img src="assets/project-termpocket.svg" alt="TermPocket" width="130"></picture></a><br><b><a href="https://github.com/ehabmansour1/TermPocket">TermPocket</a></b><br>A code editor whose terminals never die. Pick up the same session from your phone.<br><sub>v2.3.1, 91 downloads, updated Dec 26</sub></td>
 <td width="50%" align="center" valign="top"><a href="https://github.com/ehabmansour1/freedraw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/project-freedraw.svg"><img src="assets/project-freedraw.svg" alt="freedraw" width="130"></picture></a><br><b><a href="https://github.com/ehabmansour1/freedraw">freedraw</a></b><br>رسم حُر, an Arabic-first hand-drawn whiteboard. Works offline.<br><sub>updated Dec 24</sub></td>
 </tr>
 <tr>
